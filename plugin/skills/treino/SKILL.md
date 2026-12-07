@@ -6,7 +6,7 @@ when_to_use: Quando o utilizador diz «quero treinar», «vamos fazer um rolepla
 
 # Treino de uma reunião
 
-As ferramentas do CloseAI chamam-se `mcp__plugin_closeai_closeai__<nome>`; aqui escrevem-se pelo nome
+As ferramentas do CloseAI são as do servidor `closeai` (o prefixo muda conforme venham do plugin ou de um conector); aqui escrevem-se pelo nome
 curto. Fala em português de Portugal.
 
 ## 1. Perguntar, numa mensagem só
@@ -28,7 +28,7 @@ Não perguntes mais nada.
 Chama `preparar_roleplay` com `modo`, `tipo_de_reuniao`, `dificuldade`, `objecao` (se houver),
 `foco: "reuniao"` e `canal: "texto"`. Se recusar um valor, diz ao utilizador porquê e pergunta
 outra vez. Se a resposta trouxer `sobreOPerfil`, diz-lho numa frase (o perfil melhora o treino;
-preenche-se com `/closeai:instalar perfil`).
+preenche-se no «Começar» da app do CloseAI, https://app.closeai.pt/comecar).
 
 Diz o `aviso` tal como vem. Depois diz que está pronto e que pode começar; se ele quiser falar,
 lembra que o `/voice` do Claude Code transcreve o que ele disser.

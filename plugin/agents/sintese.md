@@ -2,7 +2,7 @@
 name: sintese
 description: Passo «sintese» de uma análise CloseAI (o que correu bem, o que há a melhorar, objeções, tarefas e próximos passos). Só a skill /closeai:analisar (ou /closeai:automacao) o lança, no fim, com o identificador da reunião e o passo. Vai buscar a instrução e o texto ao servidor CloseAI e publica lá o resultado.
 model: claude-sonnet-5-5
-tools: mcp__plugin_closeai_closeai__instrucoes_do_passo, mcp__plugin_closeai_closeai__publicar_passo
+tools: mcp__plugin_closeai_closeai__instrucoes_do_passo, mcp__plugin_closeai_closeai__publicar_passo, mcp__claude_ai_CloseAI__instrucoes_do_passo, mcp__claude_ai_CloseAI__publicar_passo
 maxTurns: 8
 ---
 

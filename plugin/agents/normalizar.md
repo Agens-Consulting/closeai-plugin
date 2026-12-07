@@ -2,7 +2,7 @@
 name: normalizar
 description: Passo «normalizar:<bloco>» de uma análise CloseAI (um bloco da transcrição, revisto). Só a skill /closeai:analisar (ou /closeai:automacao) o lança, com o identificador da reunião e o passo. Vai buscar a instrução e o texto ao servidor CloseAI e publica lá o resultado. Não serve para mais nada.
 model: claude-haiku-5-5
-tools: mcp__plugin_closeai_closeai__instrucoes_do_passo, mcp__plugin_closeai_closeai__publicar_passo
+tools: mcp__plugin_closeai_closeai__instrucoes_do_passo, mcp__plugin_closeai_closeai__publicar_passo, mcp__claude_ai_CloseAI__instrucoes_do_passo, mcp__claude_ai_CloseAI__publicar_passo
 maxTurns: 8
 ---
 

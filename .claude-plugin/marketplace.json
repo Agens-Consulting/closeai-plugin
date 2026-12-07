@@ -11,7 +11,7 @@
     {
       "name": "closeai",
       "source": "./plugin",
-      "description": "Análise de reuniões comerciais no teu Claude, com o CRM atualizado só com o teu sim.",
+      "description": "Análise de reuniões comerciais no teu Claude, com o CRM atualizado só com o teu sim ou com uma autorização que dás uma vez.",
       "category": "vendas"
     }
   ]

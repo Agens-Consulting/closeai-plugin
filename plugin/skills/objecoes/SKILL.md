@@ -6,7 +6,7 @@ when_to_use: Quando o utilizador diz «quero treinar objeções», «atira-me ob
 
 # Treino rápido de objeções
 
-As ferramentas do CloseAI chamam-se `mcp__plugin_closeai_closeai__<nome>`; aqui escrevem-se pelo nome
+As ferramentas do CloseAI são as do servidor `closeai` (o prefixo muda conforme venham do plugin ou de um conector); aqui escrevem-se pelo nome
 curto. Fala em português de Portugal.
 
 ## 1. Perguntar, numa mensagem só
