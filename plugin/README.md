@@ -127,7 +127,8 @@ fica guardado nas definições do Claude Code; revoga-o na app quando deixar de 
 É uma tarefa agendada que corre `/closeai:automacao` de hora a hora. Parte do teu calendário: escolhe
 as reuniões comerciais (com alguém de fora da empresa), procura a transcrição de cada uma na tua
 ferramenta de transcrição e manda ao CloseAI só as que a têm; as que ficam sem transcrição aparecem na
-app. Cada comercial põe a sua no seu Claude. Na interface normal do Claude é uma tarefa agendada
+app. Duas vezes por dia, no máximo, conta também as reuniões comerciais dos últimos 7 e dos próximos 35 dias,
+para a app mostrar as primeiras reuniões marcadas. Cada comercial põe a sua no seu Claude. Na interface normal do Claude é uma tarefa agendada
 criada numa conversa: corre na nuvem, com o computador desligado. No separador Code é uma tarefa local
 do Claude Desktop: só corre com o Desktop aberto e o computador acordado («Keep computer awake»). O
 `/closeai:comecar` cria-a; se não conseguir, diz a frase para a pedir ou os passos exatos. A automação
@@ -160,6 +161,10 @@ as skills usam o nome curto):
 
 - A transcrição vai para o servidor CloseAI (na UE) durante a análise, cifrada, e é apagada quando a
   análise fecha. Fica o que a análise precisa para se mostrar.
+- Das reuniões marcadas no calendário vão só o identificador do evento, as datas, se foi cancelada e se é
+  a primeira com esse cliente. Não vão títulos nem participantes. O identificador vai ao servidor, e
+  alguns calendários põem lá um email ou o nome de uma empresa: na lista das reuniões marcadas guarda-se
+  só um resumo dele, um código de onde não se lê o original.
 - A análise corre no **teu** Claude, com a tua subscrição.
 - **O Claude Code guarda uma cópia local das conversas** no teu computador, em texto simples, em
   `~/.claude/projects/` — incluindo as transcrições e o que os subagentes leram. Por omissão

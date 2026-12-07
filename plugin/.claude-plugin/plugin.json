@@ -1,6 +1,6 @@
 {
   "name": "closeai",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Transforma o teu comercial numa máquina de vendas, com IA. CloseAI: análise de reuniões comerciais no teu Claude. Lê a transcrição, analisa-a passo a passo com as instruções do servidor CloseAI, mostra o que se sabe do negócio e prepara o que escrever no CRM, com a tua confirmação ou com uma autorização que dás uma vez.",
   "author": {
     "name": "Agens",

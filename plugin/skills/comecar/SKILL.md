@@ -35,14 +35,14 @@ e as ferramentas que usam vêm em `configuracao`.
 
 ## 1. Licença, versão e configuração
 
-1. Chama `estado_da_licenca` com `versao_do_plugin: "0.9.0"` e a `plataforma` (como na skill `analisar`).
+1. Chama `estado_da_licenca` com `versao_do_plugin: "0.10.0"` e a `plataforma` (como na skill `analisar`).
    - Se a ferramenta não existir ou pedir autenticação: na interface normal do Claude, diz para abrir
      o separador Connectors do plugin CloseAI e carregar em «Connect» (entra com a conta Google da
      organização); no separador Code, para abrir `/mcp`, escolher `plugin:closeai:closeai` e
      «Authenticate». Depois volta a correr `/closeai:comecar`. Para aqui. Termina com
      «Ajuda: https://app.closeai.pt/ajuda#nao-ligado».
    - Se `ativa: false`: mostra a `mensagem` do servidor tal como vem e para aqui.
-   - Se `versao_minima_do_plugin` for maior do que `0.9.0`: diz para atualizar o plugin
+   - Se `versao_minima_do_plugin` for maior do que `0.10.0`: diz para atualizar o plugin
      (na interface do Claude: Customize › Plugins › CloseAI › Update, e abre uma conversa nova; no
      separador Code: escreve /plugin, abre Installed › closeai › Update e abre uma conversa nova) e para aqui. Termina com «Ajuda: https://app.closeai.pt/ajuda#plugin-desatualizado».
 2. Se vires as ferramentas do CloseAI com dois prefixos (as do plugin, `mcp__plugin_closeai_closeai__`,
