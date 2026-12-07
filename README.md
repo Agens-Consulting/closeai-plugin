@@ -9,8 +9,7 @@ com a sua confirmação, ou com uma autorização que quem gere a organização 
 ## Instalar
 
 O CloseAI corre na interface normal do Claude (a app ou claude.ai, no Mac ou no Windows) e também no
-Claude Code. Precisa de uma conta paga do Claude (Pro, Max, Team ou Enterprise; com dados de clientes,
-recomendamos o Team ou o Enterprise).
+Claude Code. Precisa de uma conta paga do Claude (Pro, Max, Team ou Enterprise).
 
 1. **Plugin:** na interface normal do Claude, em **Customize › Plugins › Add marketplace**, cole
    `Agens-Consulting/closeai-plugin` e confirme; no CloseAI, **Install**.

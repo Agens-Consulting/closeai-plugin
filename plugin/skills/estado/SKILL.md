@@ -14,7 +14,7 @@ curto. Fala em português de Portugal.
 
 ## O que verificar
 
-1. **Ligação e licença:** `estado_da_licenca` com `versao_do_plugin: "0.8.0"` e a `plataforma` (ver a skill `analisar`, «Onde estás»).
+1. **Ligação e licença:** `estado_da_licenca` com `versao_do_plugin: "0.8.1"` e a `plataforma` (ver a skill `analisar`, «Onde estás»).
    - Ferramenta inexistente ou a pedir autenticação → «O CloseAI não está ligado. Na interface
      normal, abre o separador Connectors do plugin CloseAI e carrega em «Connect» (entra com o
      Google); no separador Code, abre `/mcp`, escolhe `plugin:closeai:closeai` e Authenticate.
@@ -23,7 +23,7 @@ curto. Fala em português de Portugal.
      visível na app.
    - Se vier `teste_acaba_em` e a data ainda não passou, diz numa frase até quando vai o período grátis (data e hora de Lisboa) e que
      o plano se escolhe em Plano e faturação na app.
-   - `versao_minima_do_plugin` acima de `0.8.0` → «Atualiza o plugin. Na interface do
+   - `versao_minima_do_plugin` acima de `0.8.1` → «Atualiza o plugin. Na interface do
      Claude: Customize › Plugins › CloseAI › Update, e abre uma conversa nova. No separador Code: escreve
      /plugin, abre Installed › closeai › Update e abre uma conversa nova. Ajuda: https://app.closeai.pt/ajuda#plugin-desatualizado».
 2. **Fontes e automação:** das `fontes` que vierem em `estado_da_licenca`, para cada uma com

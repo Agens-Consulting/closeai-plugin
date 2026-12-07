@@ -94,8 +94,10 @@ conector dele, só com leituras. **Não ter o domínio não é razão para desis
      empresa ou o `negocio_associado`), ou com o nome da empresa ou do cliente **confirmado por outro sinal**
      (a pessoa com quem se falou, ou uma nota anterior do mesmo assunto).
    - **Dois ou mais possíveis:** dois negócios abertos da mesma empresa ou do mesmo contacto também. Um
-     `negocio_associado` com `associado_por` = `reuniao` ou `serie` desempata; com `dominio`, não, se a empresa
-     tiver outro negócio aberto.
+     `negocio_associado` com `associado_por` = `reuniao` desempata sempre. Com `associado_por` = `serie` só
+     desempata entre negócios da mesma empresa ou do mesmo contacto: se o contacto desta reunião aponta para
+     outra empresa, mesmo sem negócio aberto, é dúvida (a série pode ter um cliente diferente em cada data).
+     Com `dominio`, não desempata se a empresa tiver outro negócio aberto.
    - **Só um nome parecido**, sem mais nada que o confirme, ou só negócios já fechados: é um candidato, não é
      uma certeza.
    - **Nenhum negócio**, só depois de procurares por email, domínio (se o houver) e nome, e de todas as
@@ -159,12 +161,19 @@ campos e etapa), cada uma com as opções (a etapa só se houver `etapa_sugerida
 - **Editar** (o utilizador diz o que muda; mostras o grupo editado e voltas a perguntar)
 - **Não escrever**
 
+**A primeira recusa regista-se logo**, antes da pergunta seguinte: se a pessoa sair a meio, a volta de hora a
+hora não escreve o que ela recusou. Ao primeiro «Não escrever» (ou «saltar», quando não há negócio), chama
+`reservar_escrita_no_crm` com `manual: true` e, a seguir, `registar_escrita_no_crm` com a `vez`, `negocio: null`
+(ainda não escreveste nada) e só esse grupo, `saltado`, com o `erro` «Alguém escolheu não escrever as tarefas.» (ou a nota, os campos, a
+etapa). Se a reserva vier com `ja: "a_escrever"`, para, como na secção 6; com `pode_estar_meio_escrita`, vê no CRM
+o que lá está antes de registares. Depois continua a perguntar: para escrever o resto reservas outra vez.
+
 Se a pergunta com opções não estiver disponível, faz uma lista numerada e espera pela resposta.
 Se não houver ninguém a responder (corrida agendada), não escrevas nada: a proposta fica pendente.
 
 ## 6. Escrever só o que foi aceite
 
-- **Antes de escrever, e só depois do sim do utilizador**, chama `reservar_escrita_no_crm` com `manual: true`
+- **Antes de escrever, e só depois do sim do utilizador** (também se já registaste uma recusa), chama `reservar_escrita_no_crm` com `manual: true`
   e guarda a `vez`. Com `ja: "a_escrever"`, para: diz que já está a ser escrita (por outra pessoa ou
   pela volta) e não escrevas. Com `pode_estar_meio_escrita`, vê primeiro no CRM o que lá está; um grupo
   `anomalo` foi escrito sem se saber em que negócio: confirma-o também com o utilizador.
@@ -179,8 +188,10 @@ Se não houver ninguém a responder (corrida agendada), não escrevas nada: a pr
   mesma série irem sozinhas para ele. Se a empresa tem mais do que um negócio aberto, associa sem `dominio`. O `dominio` (o `dominio_do_cliente` da proposta, «cliente.pt», nunca
   um email) só o mandas se quem usa gere a organização; com ele a associação é desta reunião e do domínio, não da
   série, e solta a série que estivesse presa a outro negócio. É o que «associar» uma pendente quer dizer.
-  Se o utilizador só quiser dizer qual é o negócio, associa e não reserves: a volta seguinte escreve o que está autorizado
-  (só se a `autorizacao` da proposta não for nula e a análise não tiver sido já tratada à mão).
+  Se o utilizador só quiser dizer qual é o negócio, associa e não reserves. Com `a_volta_escreve: true` na
+  resposta, diz-lhe que a volta seguinte escreve o que está autorizado. Sem `a_volta_escreve`, ninguém a escreve
+  sozinho (não tem evento do calendário, é anterior à autorização, já foi tratada à mão ou saltou-se por já haver
+  uma nota): diz isso e oferece escrever já, com as perguntas da secção 5.
   Se vier `so_esta_analise: true`, só esta reunião ficou associada: não digas que as próximas vão sozinhas.
 - Depois de escrever, `registar_escrita_no_crm` com a `vez`, o `negocio` e o estado de cada grupo
   (`escrito`, `falhou` ou `saltado`); só depois `marcar_crm_tratado`. **Se algum grupo `falhou`, não chames

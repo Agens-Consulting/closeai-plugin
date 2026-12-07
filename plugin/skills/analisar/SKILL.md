@@ -29,7 +29,7 @@ O que o utilizador pediu: $ARGUMENTS
 
 - **Retomar:** se te deram o identificador de uma reunião aberta (ou se o utilizador pede para
   continuar a última), salta para o passo 3 com `abrir_reuniao` só com `reuniao`. Ao começar, antes
-  de obteres uma transcrição nova, vê as `reunioes_abertas` de `estado_da_licenca` (com `versao_do_plugin: "0.8.0"` e a `plataforma`): se há análises a
+  de obteres uma transcrição nova, vê as `reunioes_abertas` de `estado_da_licenca` (com `versao_do_plugin: "0.8.1"` e a `plataforma`): se há análises a
   meio, retoma **primeiro** essas (cada uma com `abrir_reuniao` só com `reuniao`) e só depois
   analisas a nova.
 - **Ficheiro:** lê-o.
@@ -85,7 +85,7 @@ Chama `abrir_reuniao` com:
 - `acontecida_em`: a data em ISO 8601, se a souberes (com a hora, se a souberes também);
 - `origem`: o evento do calendário desta reunião, venha a transcrição de onde vier (ver «O evento do
   calendário», abaixo);
-- `versao_do_plugin`: `"0.8.0"`;
+- `versao_do_plugin`: `"0.8.1"`;
 - `plataforma`: `claude-code`, `claude-desktop` ou `claude-ai` (ver «Onde estás»).
 
 **O evento do calendário** (para a automação não analisar nem escrever no CRM a mesma reunião outra vez).

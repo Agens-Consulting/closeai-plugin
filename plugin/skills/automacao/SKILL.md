@@ -27,7 +27,7 @@ lista `sem_transcricao`.
 
 ## 1. Licença e fontes
 
-`estado_da_licenca` com `versao_do_plugin: "0.8.0"` e a `plataforma` (ver «Onde estás»).
+`estado_da_licenca` com `versao_do_plugin: "0.8.1"` e a `plataforma` (ver «Onde estás»).
 
 **Fonte tua** quer dizer: `minha: true` e um `onde` que não começa por `google:`. É a definição que vale em toda esta skill (licença não ativa, secção 3 e sinal de vida).
 
@@ -35,7 +35,7 @@ lista `sem_transcricao`.
   abertas são as de `reunioes_abertas.primeiras` que `estado_da_licenca` devolveu, só com `reuniao`, sem chamar `por_analisar`.
   Só depois de as retomares é que termina, sem passares por «A equipa» nem pela secção 4: o que ficar por
   escrever no CRM fica pendente para o `/closeai:crm`.
-- `versao_minima_do_plugin` acima de `0.8.0` → para da mesma forma, com `erro: "plugin desatualizado"`.
+- `versao_minima_do_plugin` acima de `0.8.1` → para da mesma forma, com `erro: "plugin desatualizado"`.
 - Corre só as fontes com `minha: true` (as de quem usa este Claude, uma por pessoa se forem várias): as
   dos colegas correm no Claude de cada um.
 - Sem nenhuma fonte tua → **se quem corre gere** (`utilizador.gere_a_organizacao` em `configuracao`, secção
@@ -71,7 +71,7 @@ vazias, não fales em ligar o Google e segue, porque as `por_escrever_no_crm` e 
 na mesma. Se, com `google_da_equipa: false`, não houver nenhuma fonte tua, diz numa linha que falta
 `/closeai:comecar agendar`.
 
-1. `reunioes_da_equipa` com `versao_do_plugin: "0.8.0"` e a `plataforma`. Devolve `abertas`, `novas`,
+1. `reunioes_da_equipa` com `versao_do_plugin: "0.8.1"` e a `plataforma`. Devolve `abertas`, `novas`,
    `teto`, `ligacoes`, `por_escrever_no_crm` e, às vezes, `calibracao`. O CloseAI vai buscar as
    reuniões e as transcrições ao Google de cada comercial: **não procures transcrição nenhuma** nem
    chames `por_analisar` para estas reuniões, e não chames `sinal_de_vida` para elas (o servidor dá-o).
@@ -122,15 +122,15 @@ na mesma. Se, com `google_da_equipa: false`, não houver nenhuma fonte tua, diz 
 5. **Primeiro as `abertas`** (análises desta fonte que ficaram a meio numa corrida anterior, e as que o
    comercial dela começou à mão e deixou paradas; estão entre as
    `reunioes_abertas` que `estado_da_licenca` contou), antes de qualquer reunião nova e dentro
-   das `quantas`: para cada uma, `abrir_reuniao` só com `reuniao`. Se ainda faltarem partes da
+   das `quantas` (uma que já voltou sem avançar, ou a que faltam partes, só vem se sobrar lugar): para cada uma, `abrir_reuniao` só com `reuniao`. Se ainda faltarem partes da
    transcrição, abre a transcrição outra vez (o `titulo` ajuda a encontrá-la) e envia as que faltam
    com `anexar_transcricao`; depois corre os passos que voltarem por fazer e `fechar_reuniao`. Cada
    aberta retomada conta para o teto e, se fechar, em `analisadas`.
-6. **Depois, cada um dos `novos`** (o servidor já descontou as `abertas`: analisa todos os que vierem): abre a
+6. **Depois, cada um dos `novos`** (o servidor já repartiu os lugares com as `abertas`: analisa todos os que vierem): abre a
    transcrição dessa reunião e faz o que `/closeai:analisar` faz — ler o texto do resultado do
    conector com Bash/`jq` se vier num ficheiro (em `claude-ai`, o texto tal como vem), conferir que o
    fim da reunião chegou, filtros baratos, `abrir_reuniao` (com `origem: { fonte, id_na_fonte }`,
-   `versao_do_plugin: "0.8.0"` e a `plataforma` (ver «Onde estás»)) e,
+   `versao_do_plugin: "0.8.1"` e a `plataforma` (ver «Onde estás»)) e,
    acima de 20 000 caracteres, por partes com `anexar_transcricao` (em `claude-ai`, partes de até
    20 000 caracteres cortadas em fim de linha, feitas por ti), os passos do plano pelos subagentes
    `closeai:*` (os blocos da normalização e os grupos de KPIs em paralelo) ou em linha, e
@@ -178,6 +178,11 @@ Para cada análise **fechada nesta volta** e para cada uma de `por_escrever_no_c
 3. **Escolhe o negócio** como diz «Encontrar o negócio» na skill `crm`: com o negócio associado, os emails e os
    nomes dos participantes de fora no evento do calendário, o domínio, o nome da empresa ou do cliente, o
    título e o que se disse na reunião. **A falta de `dominio_do_cliente` não é razão para saltar.** Depois:
+   - **A tentativa anterior já lista candidatos** (o `escrita_no_crm` traz `havia_candidatos: true`, ou o `erro`
+     de um grupo diz os negócios possíveis): só escreves com `associado_por` = `reuniao` ou `serie`, e nesse
+     negócio. Com `serie`, só se o contacto desta reunião for o desse negócio, ou da mesma empresa: a mesma série
+     pode juntar clientes diferentes. Senão, não escreves nem crias, mesmo que agora só sobre um: o que fechou podia ser o certo. Regista
+     como em «dois ou mais possíveis», com os mesmos candidatos;
    - **bate certo** (um só negócio aberto, com um sinal forte ou o nome confirmado por outro sinal): é esse;
    - **nenhum negócio**, com zero resultados nas procuras por email, domínio e nome: numa R1
      (`campos.tipo_de_reuniao` = «R1», o código que a proposta traz), com `criarNegocioNaR1` autorizado e se
@@ -185,10 +190,11 @@ Para cada análise **fechada nesta volta** e para cada uma de `por_escrever_no_c
      `entidades.negocio` do mapa, ligado à empresa ou ao contacto que já lá estejam. Uma procura que falhou,
      ou que não se conseguiu fazer, **não é zero resultados**: não se cria;
    - **dois ou mais possíveis, só um nome parecido**, ou nenhum que se possa criar: não adivinhas.
-     `registar_escrita_no_crm` com a `vez`, `negocio: null` e tudo `saltado`, com a razão e **os nomes dos
-     candidatos** (até três), por exemplo «Dois negócios possíveis: Painéis, Baterias. Escolher com
+     `registar_escrita_no_crm` com a `vez`, `negocio: null` e tudo `saltado`, com a razão e, se os há, **os nomes
+     dos candidatos** (até três) e `havia_candidatos: true`, por exemplo «Dois negócios possíveis: Painéis, Baterias. Escolher com
      /closeai:crm». É a frase que a pessoa lê na app, em «Por escrever no CRM». A análise fica pendente para o
-     `/closeai:crm` e volta a `por_escrever_no_crm` quando alguém a associar a um negócio, ou no dia seguinte.
+     `/closeai:crm` e volta a `por_escrever_no_crm` quando alguém a associar a um negócio; sem candidatos, também
+     no dia seguinte.
 4. **Vê se a reunião já lá está**, salvo se acabaste de criar o negócio. Alguém pode tê-la analisado e
    escrito à mão. Lê as notas do negócio (no sítio da nota do mapa) e procura uma do CloseAI para esta
    reunião: a última linha é «CloseAI: reunião de …», como a da tua `nota.corpo`. É a mesma se o dia é o
@@ -224,7 +230,7 @@ escrita não conta para o teto das análises novas.
 
 Para cada fonte tua, `sinal_de_vida` com `fonte`, `resumo` (`vistas`, `novas`, `analisadas`,
 `recusadas`, `falhadas`, `calibracao`, `erro`), `sem_transcricao` (mesmo vazia: substitui a anterior,
-e a app mostra-a) e `versao_do_plugin: "0.8.0"`. Também quando algo correu mal a meio: nesse caso,
+e a app mostra-a) e `versao_do_plugin: "0.8.1"`. Também quando algo correu mal a meio: nesse caso,
 com o `erro` numa frase, sem texto das reuniões nem nomes de pessoas, e termina com
 «Ajuda: https://app.closeai.pt/ajuda#automacao-parada».
 Se alguma reunião ficou `sem_transcricao`, diz também «Ajuda: https://app.closeai.pt/ajuda#sem-transcricao».

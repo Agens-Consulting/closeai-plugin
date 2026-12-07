@@ -24,8 +24,6 @@ notas, percentagens nem rankings sobre quem conduziu a reunião.
 - O Claude, na app ou em claude.ai (Mac ou Windows). O separador Code e o Claude Code também servem;
   no beta, o caminho do Code é só para Mac.
 - Uma conta paga do Claude (**Pro, Max, Team ou Enterprise**).
-  Se a empresa tratar reuniões com dados de clientes, recomendamos o Team ou o Enterprise, que trazem
-  o acordo de tratamento de dados.
 - O conector do teu calendário, o da tua ferramenta de transcrição e o do teu CRM ligados no Claude.
 
 ## Instalar
